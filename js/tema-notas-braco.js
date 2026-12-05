@@ -1,5 +1,5 @@
 // ============================================================
-// TEMA: Notas no braço (usa instrumento — sorteia um a cada pergunta)
+// TEMA: Notas no braço (usa instrumento)
 // ============================================================
 import { cromatica, cifras12, sortear, registrarTema, gerarOpcoesCifras } from './core.js';
 import { getInstrumento, sortearInstrumento } from './instrumentos.js';
@@ -19,12 +19,16 @@ export function gerarMapaBraco(instrumentoId) {
 }
 
 export function gerarNotaNoBraco(ctx) {
-    // Este tema SEMPRE escolhe um instrumento (ignora ctx.instrumento se não vier)
-    const instrumentoId = ctx.instrumento || sortearInstrumento();
+    // Se ctx.instrumento for 'todos' ou undefined → sorteia
+    // Se for um id válido ('cavaquinho', 'violao', 'contrabaixo') → usa ele
+    let instrumentoId = ctx.instrumento;
+    if (!instrumentoId || instrumentoId === 'todos') {
+        instrumentoId = sortearInstrumento();
+    }
+
     const inst = getInstrumento(instrumentoId);
     const mapa = gerarMapaBraco(instrumentoId);
 
-    // Filtro pedagógico na fase de naturais
     const pool = ctx.faseNaturais
         ? mapa.filter(p => {
             const entrada = cromatica.find(n => n.cifra === p.cifra);
@@ -37,7 +41,7 @@ export function gerarNotaNoBraco(ctx) {
 
     return {
         tipo: 'braco_posicao',
-        pergunta: `No ${inst.nome}, na ${pos.corda}ª corda, casa ${pos.casa}, qual cifra encontramos?`,
+        pergunta: `No ${inst.nome}, na ${pos.corda}ª corda, casa ${pos.casa}, qual nota encontramos?`,
         opcoes,
         correta: pos.cifra
     };
@@ -46,7 +50,7 @@ export function gerarNotaNoBraco(ctx) {
 registrarTema({
     id: 'notas_braco',
     nome: 'Notas no braço',
-    usaInstrumento: true,    // este tema precisa de instrumento
-    faseNaturais: false,     // participa desde a 1ª pergunta
+    usaInstrumento: true,
+    faseNaturais: false,
     gerar: gerarNotaNoBraco
 });

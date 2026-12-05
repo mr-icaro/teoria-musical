@@ -16,7 +16,7 @@ export function gerarEnarmonia() {
 
     return {
         tipo: 'enarmonia',
-        pergunta: `Qual cifra representa a mesma altura sonora que "${entrada.cifra}" (${entrada.nome})?`,
+        pergunta: `Qual nota representa a mesma altura sonora que "${entrada.cifra}" (${entrada.nome})?`,
         opcoes: embaralhar(opcoes),
         correta: entrada.enarmonia
     };

@@ -28,6 +28,17 @@
                 </select>
             </div>
 
+            <!-- Dropdown de instrumento: só aparece quando estudo = notas_braco -->
+            <div class="campo" id="campo-instrumento" style="display:none;">
+                <label for="instrumento">Instrumento:</label>
+                <select id="instrumento">
+                    <option value="todos">Todos os instrumentos (sorteio)</option>
+                    <option value="cavaquinho">Cavaquinho (D-B-G-D)</option>
+                    <option value="violao">Violão (E-B-G-D-A-E)</option>
+                    <option value="contrabaixo">Contrabaixo (G-D-A-E)</option>
+                </select>
+            </div>
+
             <button id="btn-comecar" class="btn-primario">Começar Estudo</button>
         </section>
 
