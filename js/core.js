@@ -50,53 +50,37 @@ export function gerarOpcoesNomes(correta, apenasNaturais = false) {
     return embaralhar(opcoes);
 }
 
-// ============================================================
-// GERAÇÃO DE OPÇÕES DE CIFRA — CORRIGIDA
-// ============================================================
-// Problemas resolvidos:
-//  1. Quando não é fase de naturais, garante mix de sustenidos e bemóis
-//  2. Exclui a enarmonia da correta (evita ambiguidade: D# vs Eb)
-// ============================================================
 export function gerarOpcoesCifras(correta, apenasNaturais = false) {
-    // Encontra a entrada da correta na tabela
     const entradaCorreta = cromatica.find(n => n.cifra === correta);
     const enarmoniaDaCorreta = entradaCorreta ? entradaCorreta.enarmonia : null;
 
-    // Conjunto de candidatos possíveis (exclui a correta e sua enarmonia)
     let candidatos;
     if (apenasNaturais) {
         candidatos = ['C', 'D', 'E', 'F', 'G', 'A', 'B']
             .filter(c => c !== correta && c !== enarmoniaDaCorreta);
     } else {
         candidatos = [
-            'C','D','E','F','G','A','B',                    // naturais
-            'C#','D#','F#','G#','A#',                       // sustenidos
-            'Db','Eb','Gb','Ab','Bb'                        // bemóis
+            'C','D','E','F','G','A','B',
+            'C#','D#','F#','G#','A#',
+            'Db','Eb','Gb','Ab','Bb'
         ].filter(c => c !== correta && c !== enarmoniaDaCorreta);
     }
 
-    // Separa por tipo para garantir mix
     const sustenidos = candidatos.filter(c => c.includes('#'));
     const bemois = candidatos.filter(c => c.includes('b'));
-    const naturais = candidatos.filter(c => !c.includes('#') && !c.includes('b'));
-
     const opcoes = [correta];
 
-    // Se estamos na fase de acidentes, garante pelo menos 1 sustenido e 1 bemol
     if (!apenasNaturais) {
-        // 1 sustenido (se houver)
         if (sustenidos.length > 0) {
             const s = sortear(sustenidos);
             opcoes.push(s);
         }
-        // 1 bemol (se houver)
         if (bemois.length > 0) {
             const b = sortear(bemois);
             if (!opcoes.includes(b)) opcoes.push(b);
         }
     }
 
-    // Completa até 4 opções com candidatos restantes
     const restantes = candidatos.filter(c => !opcoes.includes(c));
     while (opcoes.length < 4 && restantes.length > 0) {
         const idx = Math.floor(Math.random() * restantes.length);
@@ -104,4 +88,28 @@ export function gerarOpcoesCifras(correta, apenasNaturais = false) {
     }
 
     return embaralhar(opcoes);
+}
+
+// --- Registro de temas ---
+const TEMAS = [];
+
+export function registrarTema(tema) {
+    TEMAS.push(tema);
+}
+
+export function sortearPergunta(ctx) {
+    const faseNaturais = ctx.perguntaIndice < 5;
+    const elegiveis = TEMAS.filter(t => {
+        if (t.faseNaturais && faseNaturais) return false;
+        return true;
+    });
+    if (elegiveis.length === 0) {
+        throw new Error('Nenhum tema elegível. Verifique se os temas foram importados no script.js.');
+    }
+    const tema = sortear(elegiveis);
+    return tema.gerar({ ...ctx, faseNaturais });
+}
+
+export function listarTemas() {
+    return TEMAS.map(t => ({ id: t.id, nome: t.nome, usaInstrumento: t.usaInstrumento }));
 }
