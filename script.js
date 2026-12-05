@@ -7,6 +7,7 @@ import { sortearPergunta } from './js/core.js';
 import './js/tema-enarmonia.js';
 import './js/tema-notas-braco.js';
 import './js/tema-intervalos.js';
+import './js/tema-acordes.js';
 
 // ============================================================
 // CONFIGURAÇÃO
@@ -52,13 +53,12 @@ function carregarPergunta() {
 
     atualizarLegenda();
 
-    // ctx.instrumento só é repassado se o estudo for de braço
     const ctx = {
         perguntaIndice: perguntasRespondidas,
         estudo: aluno.estudo
     };
     if (aluno.estudo === 'notas_braco') {
-        ctx.instrumento = aluno.instrumento; // 'todos' = sorteio dentro do tema
+        ctx.instrumento = aluno.instrumento;
     }
 
     perguntaAtual = sortearPergunta(ctx);
@@ -167,9 +167,8 @@ async function enviarParaGoogleSheets(dados) {
 const btnComecar = document.getElementById('btn-comecar');
 const selectEstudo = document.getElementById('estudo');
 
-// Mostra/oculta o dropdown de instrumento conforme o estudo
 selectEstudo.addEventListener('change', atualizarCampoInstrumento);
-atualizarCampoInstrumento(); // estado inicial
+atualizarCampoInstrumento();
 
 btnComecar.addEventListener('click', () => {
     const nome = document.getElementById('nome-aluno').value.trim();

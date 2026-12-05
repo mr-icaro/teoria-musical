@@ -111,9 +111,7 @@ export function sortearPergunta(ctx) {
     const faseNaturais = estudoEspecifico ? false : (ctx.perguntaIndice < 5);
 
     const elegiveis = TEMAS.filter(t => {
-        // Filtro por estudo escolhido
         if (estudoEspecifico && t.id !== ctx.estudo) return false;
-        // Filtro de fase (só se não for estudo específico)
         if (t.faseNaturais && faseNaturais) return false;
         return true;
     });
@@ -121,13 +119,13 @@ export function sortearPergunta(ctx) {
     if (elegiveis.length === 0) {
         throw new Error(
             `Nenhum tema elegível para estudo="${ctx.estudo}". ` +
-            `Temas registrados: ${TEMAS.map(t => t.id).join(', ')}. ` +
-            `Verifique os imports no script.js.`
+            `Temas registrados: ${TEMAS.map(t => t.id).join(', ')}.`
         );
     }
 
     const tema = sortear(elegiveis);
     return tema.gerar({ ...ctx, faseNaturais });
+}
 }
 
 export function listarTemas() {

@@ -326,3 +326,49 @@ h2 {
     #pergunta-texto { font-size: 18px; }
     .opcao-btn { padding: 14px 16px; font-size: 15px; }
 }
+
+/* ===== Rodapé ===== */
+.rodape {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--cinza-200);
+    font-size: 13px;
+    color: var(--cinza-500);
+}
+
+.rodape-texto {
+    font-weight: 500;
+    letter-spacing: 0.3px;
+}
+
+.rodape-instagram {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--cinza-700);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    transition: var(--transicao);
+}
+
+.rodape-instagram:hover {
+    color: #E1306C;           /* cor oficial do Instagram */
+    background: #fdf2f8;
+}
+
+.rodape-instagram svg {
+    flex-shrink: 0;
+}
+
+/* Responsivo: em telas muito pequenas, empilha */
+@media (max-width: 480px) {
+    .rodape {
+        font-size: 12px;
+    }
+}
