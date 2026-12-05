@@ -55,8 +55,32 @@
             <button id="btn-reiniciar" class="btn-secundario">Nova Sessão</button>
             <p class="nota-pequena">Seus dados foram enviados para acompanhamento.</p>
         </section>
+
+        <!-- Aviso de erro de carregamento (oculto por padrão) -->
+        <div id="erro-carregamento" style="display:none; background:#fee2e2; border:2px solid #dc2626; color:#7f1d1d; padding:16px; border-radius:10px; margin-top:20px; font-size:14px;">
+            <strong>⚠️ Erro ao carregar o site.</strong>
+            <p id="erro-detalhe" style="margin-top:8px; font-family:monospace; font-size:12px;"></p>
+            <p style="margin-top:8px;">Verifique se os arquivos <code>js/core.js</code>, <code>js/instrumentos.js</code> e <code>js/tema-*.js</code> existem e se o site está sendo servido por HTTP (não abra via <code>file://</code>).</p>
+        </div>
     </div>
 
+    <!-- Carrega o módulo principal -->
     <script type="module" src="script.js"></script>
+
+    <!-- Fallback: se o módulo não carregar em 2s, mostra o erro -->
+    <script>
+        setTimeout(() => {
+            const btn = document.getElementById('btn-comecar');
+            if (btn && !btn.onclick && !btn.dataset.bind) {
+                // O módulo não rodou (não adicionou listener)
+                const erroDiv = document.getElementById('erro-carregamento');
+                const detalhe = document.getElementById('erro-detalhe');
+                if (erroDiv && detalhe) {
+                    erroDiv.style.display = 'block';
+                    detalhe.textContent = 'O módulo script.js não foi executado. Abra o console (F12) e veja o erro exato.';
+                }
+            }
+        }, 2000);
+    </script>
 </body>
 </html>
