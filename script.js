@@ -14,7 +14,7 @@ import './js/tema-acordes.js';
 // ============================================================
 const GAS_URL = 'https://script.google.com/macros/s/AKfycbwRrGgYwQth2NNJeWoMjLqroEWq4LS6k1b8zTxcIl9nZNkiQRzFfpgmcSOn6W2BRDb-Hg/exec';
 const TOTAL_PERGUNTAS = 10;
-const PERGUNTAS_COM_LEGENDA = 2;
+const PERGUNTAS_COM_LEGENDA = 1;
 
 // ============================================================
 // ESTADO
@@ -96,7 +96,7 @@ function responder(opcao, btn) {
         feedback.className = 'feedback sucesso';
         acertos++;
         registrarResposta(opcao, true);
-        timerProxima = setTimeout(() => { timerProxima = null; carregarPergunta(); }, 2000);
+        timerProxima = setTimeout(() => { timerProxima = null; carregarPergunta(); }, 1300);
     } else {
         btn.classList.add('errada');
         botoes.forEach(b => {
