@@ -100,11 +100,14 @@ export function registrarTema(tema) {
 export function sortearPergunta(ctx) {
     const faseNaturais = ctx.perguntaIndice < 5;
     const elegiveis = TEMAS.filter(t => {
+        // Filtro por estudo escolhido
+        if (ctx.estudo && ctx.estudo !== 'todos' && t.id !== ctx.estudo) return false;
+        // Filtro de fase (naturais)
         if (t.faseNaturais && faseNaturais) return false;
         return true;
     });
     if (elegiveis.length === 0) {
-        throw new Error('Nenhum tema elegível. Verifique se os temas foram importados no script.js.');
+        throw new Error(`Nenhum tema elegível para estudo="${ctx.estudo}". Verifique os imports no script.js.`);
     }
     const tema = sortear(elegiveis);
     return tema.gerar({ ...ctx, faseNaturais });
