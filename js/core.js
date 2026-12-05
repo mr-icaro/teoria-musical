@@ -97,18 +97,35 @@ export function registrarTema(tema) {
     TEMAS.push(tema);
 }
 
+// ============================================================
+// SORTEIO DE PERGUNTA — CORRIGIDO
+// ============================================================
+// Regras:
+//  - Se o estudo for "todos": aplica fase de naturais (5 primeiras)
+//  - Se o estudo for específico (ex: "enarmonia"): IGNORA a fase de naturais,
+//    pois o aluno já escolheu o tema e não deve ser bloqueado pelo filtro.
+//  - Se após o filtro não houver temas elegíveis, lança erro descritivo.
+// ============================================================
 export function sortearPergunta(ctx) {
-    const faseNaturais = ctx.perguntaIndice < 5;
+    const estudoEspecifico = ctx.estudo && ctx.estudo !== 'todos';
+    const faseNaturais = estudoEspecifico ? false : (ctx.perguntaIndice < 5);
+
     const elegiveis = TEMAS.filter(t => {
         // Filtro por estudo escolhido
-        if (ctx.estudo && ctx.estudo !== 'todos' && t.id !== ctx.estudo) return false;
-        // Filtro de fase (naturais)
+        if (estudoEspecifico && t.id !== ctx.estudo) return false;
+        // Filtro de fase (só se não for estudo específico)
         if (t.faseNaturais && faseNaturais) return false;
         return true;
     });
+
     if (elegiveis.length === 0) {
-        throw new Error(`Nenhum tema elegível para estudo="${ctx.estudo}". Verifique os imports no script.js.`);
+        throw new Error(
+            `Nenhum tema elegível para estudo="${ctx.estudo}". ` +
+            `Temas registrados: ${TEMAS.map(t => t.id).join(', ')}. ` +
+            `Verifique os imports no script.js.`
+        );
     }
+
     const tema = sortear(elegiveis);
     return tema.gerar({ ...ctx, faseNaturais });
 }
