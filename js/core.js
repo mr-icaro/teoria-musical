@@ -126,7 +126,6 @@ export function sortearPergunta(ctx) {
     const tema = sortear(elegiveis);
     return tema.gerar({ ...ctx, faseNaturais });
 }
-}
 
 export function listarTemas() {
     return TEMAS.map(t => ({ id: t.id, nome: t.nome, usaInstrumento: t.usaInstrumento }));
